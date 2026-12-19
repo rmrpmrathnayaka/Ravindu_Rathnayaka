@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ravindu_Rathnayaka</title>
+<meta name="claude:search" content="Personal academic website of a structural engineering researcher. Sections cover research on strengthened cold-formed steel beams with test and finite element figures, experience, teaching, education, skills and contact details. Blue themed, with a rotating photo gallery of laboratory test setups. Also known as an academic homepage or research portfolio.">
+<meta name="description" content="Graduate Research Assistant at the Department of Civil Engineering, University of Moratuwa. Research on built-up cold-formed steel channel beams strengthened with steel plates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#082f5c;
+    --navy-deep:#06264b;
+    --blue:#0b4f9e;
+    --sky:#7db7ee;
+    --ink:#0f1b2d;
+    --muted:#4b5b70;
+    --faint:#6b7a8f;
+    --tint:#edf4fc;
+    --line:#d9e4f2;
+    --card:#ffffff;
+    --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;line-height:1.2}
+  a{color:var(--blue)}
+  img{max-width:100%;display:block}
+  :focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+  .section{padding:72px 0}
+  .section.tint{background:var(--tint)}
+  .section h2.title{font-size:2.1rem;color:var(--blue);margin-bottom:26px}
+  p.just{text-align:justify}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.14)}
+  .nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:#fff;text-decoration:none;white-space:nowrap}
+  .nav-links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;flex:1}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{color:#dbe7f5;text-decoration:none;font-size:.86rem;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:#fff;border-color:var(--sky)}
+
+  /* Hero */
+  .hero{background:var(--navy);color:#fff;padding:60px 0 64px}
+  .portrait{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.35);margin-bottom:26px}
+  .hero h1{font-size:clamp(2.4rem,6vw,3.2rem);color:#fff;margin-bottom:18px}
+  .role{font-size:1.05rem;color:#c9d9ee;margin:0 0 22px;text-wrap:balance}
+  .role strong{color:#fff;font-weight:600}
+  .lede{border-left:4px solid var(--sky);padding:2px 0 2px 18px;margin:0 0 28px;max-width:600px;font-size:1.22rem;line-height:1.6;color:#f1f6fc}
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:9px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid rgba(255,255,255,.4);color:#fff;transition:background .15s,transform .15s}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn:hover{background:rgba(255,255,255,.1)}
+  .btn.solid{background:#fff;color:var(--navy);border-color:#fff}
+  .btn.solid:hover{background:#e8f0fa}
+  .hero-mail{font-size:.9rem;color:#b9cde6;margin:0 0 40px}
+  .hero-mail a{color:#b9cde6;text-decoration:none}
+  .hero-mail a:hover{color:#fff;text-decoration:underline}
+
+  /* Carousel */
+  .carousel{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4);background:#0a2347;aspect-ratio:16/9}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
+  .slide.on{opacity:1;pointer-events:auto}
+  .slide .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.55) saturate(1.1)}
+  .slide img{position:relative;width:100%;height:100%;object-fit:contain}
+  .slide:first-child img{object-fit:cover}
+  a.person{color:inherit;text-decoration:underline;text-decoration-color:rgba(11,79,158,.5);text-underline-offset:3px}
+  a.person:hover{color:var(--blue)}
+  .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;color:#fff;font-size:.95rem;background:linear-gradient(transparent,rgba(5,20,40,.82))}
+  .car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .car-btn:hover{background:#fff}
+  .car-btn.prev{left:10px}.car-btn.next{right:10px}
+  .dots{position:absolute;top:14px;right:16px;display:flex;gap:6px}
+  .dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer}
+  .dot.on{width:24px;border-radius:6px;background:#fff}
+  .carousel.single .car-btn,.carousel.single .dots{display:none}
+
+  /* About */
+  .about-box{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:38px}
+  .about-box h3{font-size:1.2rem;color:var(--blue);margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.92rem}
+  .facts dt{font-weight:600;font-size:.95rem}
+  .facts dd{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+  .facts dd:last-child{margin-bottom:0}
+
+  /* Research */
+  .sub-title{font-size:1.4rem;color:var(--ink);margin-bottom:6px}
+  .meta{color:var(--muted);font-size:.9rem;margin:0 0 20px}
+  .steps{display:grid;gap:12px;margin:30px 0 40px}
+  .step{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+  .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;display:grid;place-items:center;font-size:.95rem}
+  .step h4{margin:0 0 2px;font-size:1.02rem}
+  .step p{margin:0;color:var(--muted);font-size:.95rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:26px}
+  .card h3{font-size:1.4rem;margin-bottom:6px}
+  .card ul{margin:12px 0 0;padding-left:20px}
+  .card li{margin-bottom:6px;text-align:justify}
+  .card .lead{color:var(--muted);text-align:justify}
+  .fig-label{display:block;color:var(--blue);font-weight:600;font-size:.82rem;margin:22px 0 8px}
+  .fig{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .fig img{width:100%;height:auto}
+  .fig.plain{border:0;background:transparent}
+  .figcap{color:var(--muted);font-size:.88rem;margin:10px 0 0}
+  .pub-tag{color:var(--faint);font-size:.85rem;margin:0 0 12px}
+  .pub-link{display:inline-block;margin-top:10px}
+
+  /* Experience */
+  .group{font-size:.85rem;font-weight:600;color:var(--muted);padding:14px 0 8px;border-bottom:1px solid var(--line);margin-top:22px}
+  .group:first-of-type{margin-top:0}
+  .row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .when{color:var(--muted);font-size:.9rem;padding-top:3px}
+  .row h3{font-size:1.18rem}
+  .org{color:var(--blue);font-weight:600;font-size:.93rem;margin:3px 0 12px}
+  .row ul{margin:0;padding-left:0;list-style:none}
+  .row li{position:relative;padding-left:20px;margin-bottom:6px;text-align:justify}
+  .row li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border:1.5px solid var(--ink);border-radius:50%}
+  .also{margin-top:18px}
+  .also h4{margin:0 0 3px;font-size:.95rem}
+  .also p{margin:0 0 14px;color:var(--ink);font-size:.95rem}
+
+  /* Teaching */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .two .card{margin:0}
+  .two h3{font-size:1.2rem}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .tag{background:var(--tint);border-radius:8px;padding:8px 14px;font-size:.9rem}
+
+  /* Education */
+  .edu{display:grid;gap:18px}
+  .edu .card{margin:0}
+  .edu .date{color:var(--muted);font-size:.88rem;margin:0 0 8px}
+  .edu .org{margin:4px 0 10px}
+  .edu p{margin:0 0 8px}
+  .big{font-family:var(--serif);font-weight:700;color:var(--blue);display:block;margin-top:14px}
+
+  /* Skills */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .cols h3{font-size:1.1rem;margin:0 0 4px}
+  .cols h3:not(:first-child){margin-top:34px}
+  .item{padding:12px 0;border-top:1px solid var(--line)}
+  .item b{display:block;font-weight:600}
+  .item span{color:var(--muted);font-size:.9rem}
+
+  /* Contact */
+  .contact{background:var(--navy);color:#fff;padding:64px 0 44px}
+  .contact h2{font-size:2.1rem;color:#fff;margin-bottom:14px}
+  .contact-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+  .contact p{margin:0 0 6px;color:#d4e2f3}
+  .contact a.mail{color:#d4e2f3;text-decoration:none;display:block}
+  .contact a.mail:hover{color:#fff;text-decoration:underline}
+  .small{margin-top:44px;font-size:.82rem;color:#a9bfdc}
+
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .section{padding:52px 0}
+    .nav .wrap{gap:16px}
+    .brand{font-size:1rem}
+    .row{grid-template-columns:1fr;gap:6px}
+    .two,.cols{grid-template-columns:1fr}
+    .cols{gap:30px}
+    .card{padding:20px}
+    .car-btn{width:38px;height:38px}
+    .carousel{aspect-ratio:4/3}
+    .cap{font-size:.82rem;padding:30px 14px 12px}
+    p.just,.card li,.row li,.card .lead{text-align:left}
+  }
+  @media print{.nav,.car-btn,.dots{display:none}.section{padding:28px 0}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Ravindu Rathnayaka</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <img class="portrait" src="images/portrait.jpg" alt="Portrait of Ravindu Rathnayaka">
+      <h1>Ravindu Rathnayaka</h1>
+      <p class="role"><strong>Graduate Research Assistant</strong> &middot; Department of Civil Engineering, University of Moratuwa, Sri&nbsp;Lanka</p>
+      <p class="lede">Structural engineering researcher working on cold-formed steel structures through experimental testing and numerical modelling.</p>
+      <div class="btn-row">
+        <a class="btn solid" href="https://www.linkedin.com/in/-ravindurathnayaka/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="mailto:rmrpmrathnayaka@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          Email me
+        </a>
+      </div>
+      <p class="hero-mail"><a href="mailto:rmrpmrathnayaka@gmail.com">rmrpmrathnayaka@gmail.com</a> &middot; <a href="mailto:ravindur@uom.lk">ravindur@uom.lk</a></p>
+
+      <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Research photographs">
+        <figure class="slide on" style="margin:0">
+          <div class="bg" style="background-image:url(images/lab-photo.jpg)"></div>
+          <img src="images/lab-photo.jpg" alt="Ravindu instrumenting a strengthened built-up beam in the test frame">
+          <figcaption class="cap">Instrumenting a strengthened built-up beam before a four-point bending test</figcaption>
+        </figure>
+        <figure class="slide" style="margin:0">
+          <div class="bg" style="background-image:url(images/setup-four-point-bending.jpg)"></div>
+          <img src="images/setup-four-point-bending.jpg" alt="Four-point bending test setup with a built-up beam on roller supports">
+          <figcaption class="cap">Four-point bending test setup</figcaption>
+        </figure>
+        <figure class="slide" style="margin:0">
+          <div class="bg" style="background-image:url(images/setup-tensile-coupon.jpg)"></div>
+          <img src="images/setup-tensile-coupon.jpg" alt="Tensile coupon test in the universal testing machine with an extensometer">
+          <figcaption class="cap">Tensile coupon test with extensometer</figcaption>
+        </figure>
+        <figure class="slide" style="margin:0">
+          <div class="bg" style="background-image:url(images/setup-lap-shear.jpg)"></div>
+          <img src="images/setup-lap-shear.jpg" alt="Lap shear test of a screw-fastened connection in the universal testing machine">
+          <figcaption class="cap">Lap shear test of the screw-fastened connection</figcaption>
+        </figure>
+        <button class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+        <button class="car-btn next" aria-label="Next photo">&#8250;</button>
+        <div class="dots" role="tablist" aria-label="Choose photo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <h2 class="title">About me</h2>
+      <p class="just">I am a structural engineer and researcher interested in the behaviour and design of steel structures, with a particular focus on translating experimental and numerical evidence into practical design methods.</p>
+      <p class="just">My MSc research at the University of Moratuwa investigates the flexural behaviour of back-to-back built-up cold-formed steel channel beams strengthened with screw-fastened steel cover plates. I have carried out full-scale experiments and developed nonlinear finite element models in ABAQUS, validated against the test results. Building on this work, I am now developing a rational design method to identify the most effective strengthening strategies.</p>
+      <p class="just">During my undergraduate studies, I developed an analytical framework and an open-source MATLAB tool to estimate the residual resistance of corroded steel members throughout their service life.</p>
+      <p class="just">Alongside my research, I have two years of industry experience in the design of concrete, steel and timber structures, and I am involved in undergraduate modules in steel design and structural mechanics.</p>
+      <p class="just">I am keen to pursue doctoral research on the behaviour and design of thin-walled steel structures, combining laboratory testing, high-fidelity simulation and the development of practical design rules.</p>
+
+      <div class="about-box">
+        <h3>Research interests</h3>
+        <div class="chips">
+          <span class="chip">Cold-formed steel structures</span>
+          <span class="chip">Built-up members</span>
+          <span class="chip">Strengthening and retrofitting</span>
+          <span class="chip">Finite element modelling</span>
+        </div>
+        <dl class="facts" style="margin:0">
+          <dt>Current position</dt><dd>Graduate Research Assistant, University of Moratuwa</dd>
+          <dt>Degree in progress</dt><dd>MSc in Civil Engineering, University of Moratuwa</dd>
+          <dt>Supervisor</dt><dd><a class="person" href="https://uom.lk/staff/Herath.HMST" target="_blank" rel="noopener">Dr. Sumudu Herath</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="research">
+    <div class="wrap">
+      <h2 class="title">Research</h2>
+      <h3 class="sub-title">Flexural behaviour of back-to-back built-up cold-formed steel channel beams reinforced with steel plates</h3>
+      <p class="meta">MSc research &middot; Jul 2025 &ndash; present &middot; University of Moratuwa &middot; Supervisor: <a class="person" href="https://uom.lk/staff/Herath.HMST" target="_blank" rel="noopener">Dr. Sumudu Herath</a></p>
+      <p class="just">Built-up cold-formed steel beams are light and economical, but their thin walls make them prone to local and distortional failure. This project studies how screw-fastened steel cover plates can strengthen such beams, and how the plate configuration and screw spacing govern the gain in flexural capacity.</p>
+      <p class="just">The work moves from laboratory evidence to a design proposal in four stages.</p>
+
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><h4>Experiments</h4><p>Four-point bending tests on strengthened built-up beams, supported by tensile coupon and lap shear tests.</p></div></div>
+        <div class="step"><span class="num">2</span><div><h4>Finite element modelling</h4><p>Nonlinear ABAQUS models that capture the moment&ndash;curvature response and failure modes.</p></div></div>
+        <div class="step"><span class="num">3</span><div><h4>Validation</h4><p>Models calibrated against the measured curves and the observed deformed shapes.</p></div></div>
+        <div class="step"><span class="num">4</span><div><h4>Design method</h4><p>A parametric study working towards a rational design method for effective strengthening strategies.</p></div></div>
+      </div>
+
+      <div class="card">
+        <h3>The FE model reproduces the tested behaviour</h3>
+        <p class="lead">Specimen BC100-A-150 (reinforcement pattern A, 150 mm screw spacing): the failure mode observed in the laboratory matches the deformed shape predicted by the finite element model, and the predicted load&ndash;deflection and moment&ndash;curvature responses follow the measured curves.</p>
+        <span class="fig-label">Test</span>
+        <div class="fig"><img src="images/test-specimen.jpg" alt="Tested specimen BC100-A-150 showing local buckling between the loading points" loading="lazy"></div>
+        <span class="fig-label">FE analysis</span>
+        <div class="fig"><img src="images/fe-model.jpg" alt="Deformed finite element model of BC100-A-150" loading="lazy"></div>
+        <div class="fig" style="margin-top:18px"><img src="images/load-curves.jpg" alt="Load-deflection and moment-curvature curves, experiment versus FE model, for BC100-A-150" loading="lazy"></div>
+        <p class="figcap">Experimental (solid) and FE (dashed) responses of BC100-A-150.</p>
+      </div>
+
+      <div class="card">
+        <h3>Residual design resistance of corroded structural steel members</h3>
+        <p class="meta" style="margin-bottom:0">Undergraduate research &middot; Mar 2022 &ndash; Jul 2023 &middot; Supervisor: <a class="person" href="https://uom.lk/staff/Herath.HMST" target="_blank" rel="noopener">Dr. Sumudu Herath</a></p>
+        <ul>
+          <li>Developed an analytical framework to estimate the post-corrosion residual cross-sectional resistance of axially loaded steel members over their service life.</li>
+          <li>Built an open-source MATLAB graphical user interface that returns the residual strength for a given section, design life, corrosion model and exposure level.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="publications">
+        <h3>Publications</h3>
+        <p class="pub-tag">Journal article</p>
+        <p class="just" style="margin:0"><strong>R. Rathnayaka</strong>, S. Dharmawansha, S. Herath, &ldquo;Modelling the Residual Design Resistance of Axially Loaded Structural Steel Members Under Various Corrosive Environments,&rdquo; <em>Journal of Sustainable Civil and Environmental Engineering Practices</em>, 2024.</p>
+        <a class="pub-link" href="http://ir.lib.ruh.ac.lk/handle/iruor/19439" target="_blank" rel="noopener">View paper &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="wrap">
+      <h2 class="title">Experience</h2>
+
+      <div class="group">Research</div>
+      <div class="row">
+        <div class="when">Jul 2025 &ndash; present</div>
+        <div>
+          <h3>Graduate Research Assistant</h3>
+          <div class="org">Department of Civil Engineering, University of Moratuwa</div>
+          <ul>
+            <li>Conducting four-point bending tests on built-up beam specimens to characterise their strengthened structural behaviour.</li>
+            <li>Developing finite element models in ABAQUS to simulate and validate the experimental results.</li>
+            <li>Working towards a rational design methodology for the most effective strengthening strategies for built-up steel members.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="group">Engineering practice</div>
+      <div class="row">
+        <div class="when">Oct 2025 &ndash; present</div>
+        <div>
+          <h3>Consulting Structural Engineer</h3>
+          <div class="org">University of Moratuwa, Sri Lanka</div>
+          <ul>
+            <li>Engineering assessment and detailed design of disaster-affected road infrastructure in Nuwara Eliya District (Ditwah).</li>
+            <li>Structural assessment of roof structures at the Sri Lanka Transport Board (SLTB) workshop for a solar PV installation.</li>
+            <li>Structural assessment of roof structures at State Fertiliser Company Limited.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Aug 2023 &ndash; present</div>
+        <div>
+          <h3>Part-time Structural Engineer</h3>
+          <div class="org">Intellect Civil &amp; Construction Limited, London, United Kingdom</div>
+          <ul>
+            <li>Structural design and analysis of concrete, steel, timber and masonry elements for alterations, ground-floor extensions and loft conversions.</li>
+            <li>Preparation of structural drawings, including layouts and connection details.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Nov 2023 &ndash; Jun 2025</div>
+        <div>
+          <h3>Civil Engineer</h3>
+          <div class="org">Sanken Overseas (Pvt) Ltd., Colombo, Sri Lanka</div>
+          <ul>
+            <li>Structural design and analysis of concrete, steel and timber structures.</li>
+            <li>Development and review of structural drawings coordinated with MEP services.</li>
+            <li>QA/QC, including review of ITPs, method statements, material test reports and compliance documentation.</li>
+          </ul>
+          <div class="also">
+            <h4>Design Engineer &ndash; 28 Water Villas, Robinson Maldives (Apr 2024 &ndash; Mar 2025)</h4>
+            <p>Designed two types of water villa, a jetty, a sundowner bar and lifting stations; coordinated shop drawings and oversaw QA/QC.</p>
+            <h4>Site Engineer &ndash; Engineering Faculty, University of Sri Jayewardenepura (Dec 2023 &ndash; Mar 2024)</h4>
+            <p style="margin:0">Supervised construction, supported contract administration and prepared bar bending schedules.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Feb 2022 &ndash; Jun 2022</div>
+        <div>
+          <h3>Trainee Civil Engineer</h3>
+          <div class="org">Civil &amp; Structural Engineering Consultants (Pvt) Ltd., Colombo, Sri Lanka</div>
+          <ul>
+            <li>Supervised concreting, reinforcement, formwork and falsework, and finishing works.</li>
+            <li>Assisted with surveying, defect rectification, inventory inspection, contracts and estimation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="teaching">
+    <div class="wrap">
+      <h2 class="title">Teaching</h2>
+      <div class="two">
+        <div class="card">
+          <h3>Contract Lecturer</h3>
+          <p class="meta" style="margin:4px 0 0">University of Moratuwa &middot; Jul 2025 &ndash; present</p>
+          <div class="tags">
+            <span class="tag">Design of Steel Structures</span>
+            <span class="tag">Structural Analysis II</span>
+            <span class="tag">Mechanics of Materials</span>
+            <span class="tag">Mechanics</span>
+            <span class="tag">Structural Mechanics I</span>
+            <span class="tag">Structures I</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Visiting Lecturer</h3>
+          <p class="meta" style="margin:4px 0 0">ESOFT College of Engineering and Technology &middot; Jan 2026 &ndash; present</p>
+          <div class="tags"><span class="tag">Advanced Structural Modelling and Design</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="wrap">
+      <h2 class="title">Education</h2>
+      <div class="edu">
+        <div class="card">
+          <p class="date">Jul 2025 &ndash; present</p>
+          <h3>MSc in Civil Engineering</h3>
+          <div class="org">University of Moratuwa, Sri Lanka</div>
+          <p>Thesis: Investigation of the flexural behaviour of back-to-back built-up cold-formed steel channel beams reinforced with steel plates</p>
+          <p style="margin:0">Supervisor: <a class="person" href="https://uom.lk/staff/Herath.HMST" target="_blank" rel="noopener">Dr. Sumudu Herath</a></p>
+        </div>
+        <div class="card">
+          <p class="date">Nov 2018 &ndash; Jul 2023</p>
+          <h3>BSc Eng. (Hons) in Civil Engineering</h3>
+          <div class="org">University of Moratuwa, Sri Lanka</div>
+          <p style="margin:0">Second Class Upper Division &middot; Minor in Entrepreneurship</p>
+          <span class="big">GPA 3.59</span>
+        </div>
+        <div class="card">
+          <p class="date">2015 &ndash; 2017</p>
+          <h3>G.C.E. Advanced Level, Physical Science</h3>
+          <div class="org">Maliyadeva College, Kurunegala</div>
+          <p style="margin:0">3 A's &middot; Z-score 2.29</p>
+          <span class="big">Top 1%</span>
+          <span>of about 35,000 candidates</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="skills">
+    <div class="wrap">
+      <h2 class="title">Skills, awards and memberships</h2>
+      <div class="cols">
+        <div>
+          <h3>Technical skills</h3>
+          <div class="item"><b>Finite element and analysis software</b><span>ABAQUS, SAP2000, ETABS, Prokon, IDEA StatiCa</span></div>
+          <div class="item"><b>Programming</b><span>MATLAB</span></div>
+          <div class="item"><b>CAD and BIM</b><span>AutoCAD, Revit, Civil 3D</span></div>
+          <div class="item"><b>Laboratory testing</b><span>Four-point bending, tensile coupon and lap shear tests; instrumentation with displacement transducers</span></div>
+          <div class="item"><b>Graphics</b><span>Adobe Illustrator</span></div>
+        </div>
+        <div>
+          <h3>Honours and awards</h3>
+          <div class="item"><b>Dean's List, 2021</b><span>University of Moratuwa, semester GPA of 3.80 or above</span></div>
+          <div class="item"><b>Mahapola Higher Education (Merit) Scholarship, 2017</b><span>Ministry of Higher Education, Sri Lanka</span></div>
+          <div class="item"><b>Best Performance in G.C.E. A/L, Physical Science, 2017</b><span>Maliyadeva College, Kurunegala</span></div>
+
+          <h3>Professional memberships</h3>
+          <div class="item"><b>Associate Member, Institution of Engineers, Sri Lanka (IESL)</b><span>Dec 2023 &ndash; present</span></div>
+          <div class="item"><b>Associate Member, Engineers Council Sri Lanka (ECSL)</b><span>Jan 2024 &ndash; present</span></div>
+
+          <h3>Service and outreach</h3>
+          <div class="item"><b>Head of Logistics Committee, EXMO Exhibition</b><span>Sep 2022 &ndash; Aug 2023</span></div>
+          <div class="item"><b>Project Switch Off, AIESEC University of Moratuwa</b><span>Oct 2020 &ndash; Mar 2021</span></div>
+          <div class="item"><b>Project Ganitha Sawiya, Sasnaka Sansada</b><span>Jan 2018 &ndash; present</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Department of Civil Engineering, University of Moratuwa, Sri Lanka</p>
+        <a class="mail" href="mailto:rmrpmrathnayaka@gmail.com">rmrpmrathnayaka@gmail.com</a>
+        <a class="mail" href="mailto:ravindur@uom.lk">ravindur@uom.lk</a>
+      </div>
+      <div class="btn-row">
+        <a class="btn solid" href="mailto:rmrpmrathnayaka@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/-ravindurathnayaka/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <p class="small">References available on request.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var car=document.getElementById('carousel'); if(!car) return;
+  var slides=[].slice.call(car.querySelectorAll('.slide'));
+  var dotsBox=car.querySelector('.dots'), i=0, timer;
+  if(slides.length<2){return;}
+  car.classList.remove('single');
+  slides.forEach(function(_,k){
+    var d=document.createElement('button'); d.className='dot'+(k?'':' on'); d.setAttribute('aria-label','Photo '+(k+1));
+    d.addEventListener('click',function(){go(k);restart();}); dotsBox.appendChild(d);
+  });
+  function go(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    [].forEach.call(dotsBox.children,function(d,k){d.classList.toggle('on',k===i);});
+  }
+  function restart(){clearInterval(timer);timer=setInterval(function(){go(i+1);},6000);}
+  car.querySelector('.prev').addEventListener('click',function(){go(i-1);restart();});
+  car.querySelector('.next').addEventListener('click',function(){go(i+1);restart();});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+})();
+</script>
+</body>
+</html>
